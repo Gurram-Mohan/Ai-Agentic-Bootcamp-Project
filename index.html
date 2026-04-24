@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduMind — Your AI Academic Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="18" fill="url(#logoGrad)"/>
+        <path d="M10 18 L18 10 L26 18 L22 18 L22 26 L14 26 L14 18 Z" fill="white" opacity="0.9"/>
+        <circle cx="18" cy="18" r="3" fill="white"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36">
+            <stop offset="0%" stop-color="#6EE7B7"/>
+            <stop offset="100%" stop-color="#3B82F6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <span class="logo-text">EduMind</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-section="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>AI Assistant</span>
+    </a>
+    <a href="#" class="nav-item" data-section="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-section="schedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Schedule</span>
+    </a>
+    <a href="#" class="nav-item" data-section="electives">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Electives</span>
+    </a>
+    <a href="#" class="nav-item" data-section="deadlines">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Deadlines</span>
+    </a>
+    <a href="#" class="nav-item" data-section="policies">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <span>Policies</span>
+    </a>
+    <a href="#" class="nav-item" data-section="notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Alerts</span>
+      <span class="badge" id="alertBadge">3</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-profile">
+    <div class="profile-avatar">AK</div>
+    <div class="profile-info">
+      <span class="profile-name">Arjun Kumar</span>
+      <span class="profile-id">CS — 3rd Year</span>
+    </div>
+  </div>
+</aside>
+
+<!-- HAMBURGER -->
+<button class="hamburger" id="hamburger">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="main">
+
+  <!-- ===== CHAT SECTION ===== -->
+  <section class="section active" id="section-chat">
+    <div class="chat-layout">
+      <div class="chat-header">
+        <div>
+          <h1 class="chat-title">AI Academic Assistant</h1>
+          <p class="chat-subtitle">Ask me anything about your academics — exams, electives, deadlines, policies</p>
+        </div>
+        <div class="chat-status">
+          <span class="status-dot"></span> Online
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message" id="welcomeMsg">
+          <div class="message-avatar bot-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div class="message-content">
+            <div class="message-bubble">
+              <p>👋 Hello, Arjun! I'm <strong>EduMind</strong>, your personal academic assistant.</p>
+              <p>I can help you with:</p>
+              <ul>
+                <li>📅 Exam schedules & timetables</li>
+                <li>📚 Course & elective selection</li>
+                <li>⏰ Assignment deadlines</li>
+                <li>📋 Academic policies & rules</li>
+                <li>🔔 Personalized notifications</li>
+                <li>📝 Registration assistance</li>
+              </ul>
+              <p>What would you like to know today?</p>
+            </div>
+            <div class="quick-chips" id="quickChips">
+              <button class="chip" onclick="sendChip(this)">📅 Upcoming exams</button>
+              <button class="chip" onclick="sendChip(this)">📚 Show electives</button>
+              <button class="chip" onclick="sendChip(this)">⏰ My deadlines</button>
+              <button class="chip" onclick="sendChip(this)">📋 Attendance policy</button>
+              <button class="chip" onclick="sendChip(this)">🗓️ Academic calendar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="typing-indicator" id="typingIndicator" style="display:none;">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chatInput" placeholder="Ask about exams, electives, deadlines, policies..." rows="1"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <p class="input-hint">Powered by Claude AI · Your data is private</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD SECTION ===== -->
+  <section class="section" id="section-dashboard">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p>Your academic overview at a glance</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card accent-green">
+        <div class="stat-icon">📊</div>
+        <div class="stat-value">8.4</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat-card accent-blue">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">Exams This Week</div>
+      </div>
+      <div class="stat-card accent-orange">
+        <div class="stat-icon">⏰</div>
+        <div class="stat-value">5</div>
+        <div class="stat-label">Pending Deadlines</div>
+      </div>
+      <div class="stat-card accent-purple">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value">87%</div>
+        <div class="stat-label">Attendance</div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dashboard-card">
+        <div class="card-header-row">
+          <h3>Upcoming Exams</h3>
+          <a href="#" class="see-all" onclick="switchSection('schedule')">See all →</a>
+        </div>
+        <div class="exam-list">
+          <div class="exam-item urgent">
+            <div class="exam-subject">Data Structures & Algorithms</div>
+            <div class="exam-meta"><span class="exam-date">Apr 26, 2026</span><span class="exam-tag">Mid-Sem</span></div>
+            <div class="exam-countdown">2 days left</div>
+          </div>
+          <div class="exam-item warning">
+            <div class="exam-subject">Database Management Systems</div>
+            <div class="exam-meta"><span class="exam-date">Apr 29, 2026</span><span class="exam-tag">Mid-Sem</span></div>
+            <div class="exam-countdown">5 days left</div>
+          </div>
+          <div class="exam-item normal">
+            <div class="exam-subject">Operating Systems</div>
+            <div class="exam-meta"><span class="exam-date">May 3, 2026</span><span class="exam-tag">Mid-Sem</span></div>
+            <div class="exam-countdown">9 days left</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-header-row">
+          <h3>Deadline Tracker</h3>
+          <a href="#" class="see-all" onclick="switchSection('deadlines')">See all →</a>
+        </div>
+        <div class="deadline-list">
+          <div class="deadline-item">
+            <div class="deadline-bar" style="--pct:75%"></div>
+            <div class="deadline-info">
+              <span class="deadline-name">ML Assignment #3</span>
+              <span class="deadline-due urgent-text">Due Tomorrow</span>
+            </div>
+          </div>
+          <div class="deadline-item">
+            <div class="deadline-bar" style="--pct:50%"></div>
+            <div class="deadline-info">
+              <span class="deadline-name">OS Lab Report</span>
+              <span class="deadline-due">Apr 28</span>
+            </div>
+          </div>
+          <div class="deadline-item">
+            <div class="deadline-bar" style="--pct:30%"></div>
+            <div class="deadline-info">
+              <span class="deadline-name">DBMS Project Phase 2</span>
+              <span class="deadline-due">May 2</span>
+            </div>
+          </div>
+          <div class="deadline-item">
+            <div class="deadline-bar" style="--pct:20%"></div>
+            <div class="deadline-info">
+              <span class="deadline-name">Elective Registration</span>
+              <span class="deadline-due">May 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-header-row">
+          <h3>Current Courses</h3>
+        </div>
+        <div class="courses-list">
+          <div class="course-item"><span class="course-code">CS301</span><span class="course-name">Data Structures</span><span class="course-grade">A</span></div>
+          <div class="course-item"><span class="course-code">CS302</span><span class="course-name">Database Systems</span><span class="course-grade">A-</span></div>
+          <div class="course-item"><span class="course-code">CS303</span><span class="course-name">Operating Systems</span><span class="course-grade">B+</span></div>
+          <div class="course-item"><span class="course-code">CS304</span><span class="course-name">Machine Learning</span><span class="course-grade">A</span></div>
+          <div class="course-item"><span class="course-code">MA301</span><span class="course-name">Probability & Stats</span><span class="course-grade">B+</span></div>
+        </div>
+      </div>
+
+      <div class="dashboard-card">
+        <div class="card-header-row">
+          <h3>Recent Notifications</h3>
+          <a href="#" class="see-all" onclick="switchSection('notifications')">See all →</a>
+        </div>
+        <div class="notif-list-small">
+          <div class="notif-small urgent-bg">
+            <span class="notif-icon">⚠️</span>
+            <span>Exam hall ticket available — Download before Apr 26</span>
+          </div>
+          <div class="notif-small info-bg">
+            <span class="notif-icon">📢</span>
+            <span>Elective registration opens May 5 — 09:00 AM</span>
+          </div>
+          <div class="notif-small success-bg">
+            <span class="notif-icon">✅</span>
+            <span>ML Assignment #2 graded — 45/50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHEDULE SECTION ===== -->
+  <section class="section" id="section-schedule">
+    <div class="page-header">
+      <h1>Exam Schedule</h1>
+      <p>Mid-semester & end-semester timetable — April–June 2026</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterExams('all', this)">All Exams</button>
+      <button class="filter-btn" onclick="filterExams('midsem', this)">Mid-Semester</button>
+      <button class="filter-btn" onclick="filterExams('endsem', this)">End-Semester</button>
+      <button class="filter-btn" onclick="filterExams('lab', this)">Lab Exams</button>
+    </div>
+
+    <div class="schedule-table-wrap">
+      <table class="schedule-table" id="examTable">
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Code</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Venue</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-type="midsem">
+            <td><strong>Data Structures & Algorithms</strong></td>
+            <td><span class="code-tag">CS301</span></td>
+            <td><span class="type-tag midsem">Mid-Sem</span></td>
+            <td>Apr 26, 2026</td>
+            <td>10:00 – 12:00</td>
+            <td>Hall A-101</td>
+            <td><span class="status-tag urgent">Upcoming</span></td>
+          </tr>
+          <tr data-type="midsem">
+            <td><strong>Database Management Systems</strong></td>
+            <td><span class="code-tag">CS302</span></td>
+            <td><span class="type-tag midsem">Mid-Sem</span></td>
+            <td>Apr 29, 2026</td>
+            <td>02:00 – 04:00</td>
+            <td>Hall B-202</td>
+            <td><span class="status-tag upcoming">Upcoming</span></td>
+          </tr>
+          <tr data-type="midsem">
+            <td><strong>Operating Systems</strong></td>
+            <td><span class="code-tag">CS303</span></td>
+            <td><span class="type-tag midsem">Mid-Sem</span></td>
+            <td>May 3, 2026</td>
+            <td>10:00 – 12:00</td>
+            <td>Hall A-103</td>
+            <td><span class="status-tag upcoming">Upcoming</span></td>
+          </tr>
+          <tr data-type="midsem">
+            <td><strong>Machine Learning</strong></td>
+            <td><span class="code-tag">CS304</span></td>
+            <td><span class="type-tag midsem">Mid-Sem</span></td>
+            <td>May 6, 2026</td>
+            <td>02:00 – 04:00</td>
+            <td>Hall C-301</td>
+            <td><span class="status-tag upcoming">Upcoming</span></td>
+          </tr>
+          <tr data-type="lab">
+            <td><strong>OS Lab Practical</strong></td>
+            <td><span class="code-tag">CS303L</span></td>
+            <td><span class="type-tag lab">Lab</span></td>
+            <td>May 8, 2026</td>
+            <td>09:00 – 12:00</td>
+            <td>Lab Block 2</td>
+            <td><span class="status-tag upcoming">Upcoming</span></td>
+          </tr>
+          <tr data-type="endsem">
+            <td><strong>Data Structures & Algorithms</strong></td>
+            <td><span class="code-tag">CS301</span></td>
+            <td><span class="type-tag endsem">End-Sem</span></td>
+            <td>Jun 10, 2026</td>
+            <td>10:00 – 01:00</td>
+            <td>Hall A-101</td>
+            <td><span class="status-tag future">Scheduled</span></td>
+          </tr>
+          <tr data-type="endsem">
+            <td><strong>Database Management Systems</strong></td>
+            <td><span class="code-tag">CS302</span></td>
+            <td><span class="type-tag endsem">End-Sem</span></td>
+            <td>Jun 13, 2026</td>
+            <td>02:00 – 05:00</td>
+            <td>Hall B-202</td>
+            <td><span class="status-tag future">Scheduled</span></td>
+          </tr>
+          <tr data-type="endsem">
+            <td><strong>Operating Systems</strong></td>
+            <td><span class="code-tag">CS303</span></td>
+            <td><span class="type-tag endsem">End-Sem</span></td>
+            <td>Jun 16, 2026</td>
+            <td>10:00 – 01:00</td>
+            <td>Hall A-103</td>
+            <td><span class="status-tag future">Scheduled</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== ELECTIVES SECTION ===== -->
+  <section class="section" id="section-electives">
+    <div class="page-header">
+      <h1>Elective Courses</h1>
+      <p>Choose 2 electives for Semester 6 — Registration opens May 5, 2026</p>
+    </div>
+
+    <div class="elective-notice">
+      <span>🗓️</span>
+      <div>
+        <strong>Registration Window:</strong> May 5 – May 10, 2026 &nbsp;|&nbsp;
+        <strong>Seats:</strong> 40 per course &nbsp;|&nbsp;
+        <strong>Credits:</strong> 3 each &nbsp;|&nbsp;
+        <strong>You must pick 2</strong>
+      </div>
+    </div>
+
+    <div class="electives-grid" id="electivesGrid">
+      <!-- Cards populated by JS -->
+    </div>
+
+    <div class="registration-panel" id="regPanel" style="display:none;">
+      <h3>Your Selected Electives</h3>
+      <div id="selectedElectives"></div>
+      <button class="register-btn" onclick="registerElectives()">Confirm Registration →</button>
+    </div>
+  </section>
+
+  <!-- ===== DEADLINES SECTION ===== -->
+  <section class="section" id="section-deadlines">
+    <div class="page-header">
+      <h1>Deadlines Tracker</h1>
+      <p>Never miss a submission again</p>
+    </div>
+
+    <div class="deadline-columns">
+      <div class="deadline-col">
+        <div class="col-header urgent-col">🚨 Overdue / Today</div>
+        <div class="deadline-card urgent-card">
+          <div class="dl-subject">ML Assignment #3</div>
+          <div class="dl-type">Written Assignment</div>
+          <div class="dl-due">Due: Today (Apr 24)</div>
+          <div class="dl-actions">
+            <button class="dl-btn">Submit Now</button>
+            <button class="dl-btn secondary">Request Extension</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deadline-col">
+        <div class="col-header warning-col">⚡ This Week</div>
+        <div class="deadline-card warning-card">
+          <div class="dl-subject">OS Lab Report</div>
+          <div class="dl-type">Lab Report</div>
+          <div class="dl-due">Due: Apr 28, 2026</div>
+          <div class="dl-actions"><button class="dl-btn">View Details</button></div>
+        </div>
+        <div class="deadline-card warning-card">
+          <div class="dl-subject">DSA Problem Set 5</div>
+          <div class="dl-type">Programming Assignment</div>
+          <div class="dl-due">Due: Apr 30, 2026</div>
+          <div class="dl-actions"><button class="dl-btn">View Details</button></div>
+        </div>
+      </div>
+
+      <div class="deadline-col">
+        <div class="col-header normal-col">📅 Upcoming</div>
+        <div class="deadline-card">
+          <div class="dl-subject">DBMS Project Phase 2</div>
+          <div class="dl-type">Project Submission</div>
+          <div class="dl-due">Due: May 2, 2026</div>
+          <div class="dl-actions"><button class="dl-btn">View Details</button></div>
+        </div>
+        <div class="deadline-card">
+          <div class="dl-subject">ML Mini Project</div>
+          <div class="dl-type">Group Project</div>
+          <div class="dl-due">Due: May 7, 2026</div>
+          <div class="dl-actions"><button class="dl-btn">View Details</button></div>
+        </div>
+        <div class="deadline-card">
+          <div class="dl-subject">Elective Registration</div>
+          <div class="dl-type">Administrative</div>
+          <div class="dl-due">Due: May 10, 2026</div>
+          <div class="dl-actions"><button class="dl-btn" onclick="switchSection('electives')">Register Now</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POLICIES SECTION ===== -->
+  <section class="section" id="section-policies">
+    <div class="page-header">
+      <h1>Academic Policies</h1>
+      <p>All rules, regulations, and guidelines in one place</p>
+    </div>
+
+    <div class="policies-search">
+      <input type="text" id="policySearch" placeholder="Search policies..." oninput="filterPolicies(this.value)" />
+    </div>
+
+    <div class="policies-accordion" id="policiesAccordion">
+      <div class="policy-item" data-tags="attendance marks minimum">
+        <button class="policy-header" onclick="togglePolicy(this)">
+          <span>📊 Attendance Policy</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="policy-body">
+          <p><strong>Minimum Attendance:</strong> 75% per subject mandatory to appear in exams.</p>
+          <p><strong>Medical Leave:</strong> Submitted within 5 working days with official medical certificate. Counted as condoned up to 10% over minimum.</p>
+          <p><strong>Shortage:</strong> Students below 75% will be detained from appearing in the end-semester examination and must re-register the subject.</p>
+          <p><strong>Calculation:</strong> (Classes attended / Total classes held) × 100</p>
+          <div class="policy-table">
+            <table>
+              <tr><th>Attendance %</th><th>Status</th></tr>
+              <tr><td>≥ 85%</td><td class="good">Excellent – No concerns</td></tr>
+              <tr><td>75–84%</td><td class="ok">Adequate – Monitor closely</td></tr>
+              <tr><td>65–74%</td><td class="warn">Warning – Condonation required</td></tr>
+              <tr><td>&lt; 65%</td><td class="bad">Detained – Cannot appear</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-item" data-tags="grading marks gpa cgpa">
+        <button class="policy-header" onclick="togglePolicy(this)">
+          <span>🏆 Grading System</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="policy-body">
+          <p>The university follows a 10-point grading system (CGPA).</p>
+          <div class="policy-table">
+            <table>
+              <tr><th>Grade</th><th>Points</th><th>Marks Range</th></tr>
+              <tr><td>O (Outstanding)</td><td>10</td><td>90–100</td></tr>
+              <tr><td>A+ (Excellent)</td><td>9</td><td>80–89</td></tr>
+              <tr><td>A (Very Good)</td><td>8</td><td>70–79</td></tr>
+              <tr><td>B+ (Good)</td><td>7</td><td>60–69</td></tr>
+              <tr><td>B (Average)</td><td>6</td><td>50–59</td></tr>
+              <tr><td>C</td><td>5</td><td>40–49</td></tr>
+              <tr><td>F (Fail)</td><td>0</td><td>Below 40</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-item" data-tags="exam rules malpractice cheating">
+        <button class="policy-header" onclick="togglePolicy(this)">
+          <span>📋 Examination Rules</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="policy-body">
+          <ul>
+            <li>Students must carry their valid Hall Ticket to every exam.</li>
+            <li>Arrive at least 15 minutes before the exam begins.</li>
+            <li>Electronic devices (phones, smartwatches) are strictly prohibited.</li>
+            <li>Malpractice leads to cancellation of the current semester results and possible suspension.</li>
+            <li>Writing on question paper or using unauthorized materials is prohibited.</li>
+            <li>Students leaving before 1 hour of exam commencement is not permitted.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="policy-item" data-tags="back arrear reappear supplementary">
+        <button class="policy-header" onclick="togglePolicy(this)">
+          <span>🔄 Backlog / Re-attempt Policy</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="policy-body">
+          <p>Students who fail a subject (F grade) may reappear in the supplementary examination.</p>
+          <ul>
+            <li>Maximum of 3 attempts per subject allowed.</li>
+            <li>Grade earned in re-attempt will have a cap of B+ (7 points).</li>
+            <li>Re-registration fee: ₹500 per subject.</li>
+            <li>Arrear subjects do not block progression to next year unless more than 4 arrears.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="policy-item" data-tags="registration elective drop add semester">
+        <button class="policy-header" onclick="togglePolicy(this)">
+          <span>📝 Course Registration Policy</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="policy-body">
+          <ul>
+            <li>Elective registration must be completed within the designated window.</li>
+            <li>Changes to registered electives are allowed only within the first 2 weeks of the semester.</li>
+            <li>Minimum credit load: 18 credits per semester.</li>
+            <li>Maximum credit load: 28 credits per semester.</li>
+            <li>Students must have no dues cleared to register for next semester courses.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOTIFICATIONS SECTION ===== -->
+  <section class="section" id="section-notifications">
+    <div class="page-header">
+      <h1>Notifications & Alerts</h1>
+      <p>Stay updated with all academic announcements</p>
+    </div>
+
+    <div class="notif-controls">
+      <div class="notif-filters">
+        <button class="filter-btn active" onclick="filterNotifs('all', this)">All</button>
+        <button class="filter-btn" onclick="filterNotifs('urgent', this)">Urgent</button>
+        <button class="filter-btn" onclick="filterNotifs('exam', this)">Exams</button>
+        <button class="filter-btn" onclick="filterNotifs('deadline', this)">Deadlines</button>
+        <button class="filter-btn" onclick="filterNotifs('admin', this)">Admin</button>
+      </div>
+      <button class="mark-all-read" onclick="markAllRead()">Mark all as read</button>
+    </div>
+
+    <div class="notifications-list" id="notifList">
+      <div class="notif-item unread" data-type="urgent">
+        <div class="notif-icon-wrap urgent-icon">⚠️</div>
+        <div class="notif-details">
+          <div class="notif-title">Hall Ticket Available for Download</div>
+          <div class="notif-body">Your hall ticket for mid-semester examinations (April–May 2026) is now available. Download before April 26, 2026.</div>
+          <div class="notif-time">Today, 09:15 AM</div>
+        </div>
+        <div class="notif-dot"></div>
+      </div>
+
+      <div class="notif-item unread" data-type="deadline">
+        <div class="notif-icon-wrap deadline-icon">📋</div>
+        <div class="notif-details">
+          <div class="notif-title">ML Assignment #3 Due Today</div>
+          <div class="notif-body">Your Machine Learning Assignment #3 is due today by 11:59 PM. Submit via the academic portal.</div>
+          <div class="notif-time">Today, 08:00 AM</div>
+        </div>
+        <div class="notif-dot"></div>
+      </div>
+
+      <div class="notif-item unread" data-type="admin">
+        <div class="notif-icon-wrap admin-icon">📢</div>
+        <div class="notif-details">
+          <div class="notif-title">Elective Registration Opens May 5</div>
+          <div class="notif-body">Semester 6 elective registration opens May 5, 2026 at 9:00 AM. Ensure you have no dues. You must register 2 electives.</div>
+          <div class="notif-time">Yesterday, 03:00 PM</div>
+        </div>
+        <div class="notif-dot"></div>
+      </div>
+
+      <div class="notif-item" data-type="exam">
+        <div class="notif-icon-wrap exam-icon">📅</div>
+        <div class="notif-details">
+          <div class="notif-title">DSA Mid-Sem Exam — Hall A-101</div>
+          <div class="notif-body">Reminder: Data Structures exam on April 26 at 10:00 AM in Hall A-101. Carry your hall ticket and student ID.</div>
+          <div class="notif-time">Yesterday, 11:00 AM</div>
+        </div>
+      </div>
+
+      <div class="notif-item" data-type="admin">
+        <div class="notif-icon-wrap success-icon">✅</div>
+        <div class="notif-details">
+          <div class="notif-title">ML Assignment #2 Graded</div>
+          <div class="notif-body">Your Machine Learning Assignment #2 has been graded. Score: 45/50. Great work! Feedback posted on the portal.</div>
+          <div class="notif-time">Apr 22, 2026</div>
+        </div>
+      </div>
+
+      <div class="notif-item" data-type="deadline">
+        <div class="notif-icon-wrap deadline-icon">📋</div>
+        <div class="notif-details">
+          <div class="notif-title">OS Lab Report Due Apr 28</div>
+          <div class="notif-body">Operating Systems Lab Report for Experiment 6 & 7 is due on April 28. Submit hard copy to your lab instructor.</div>
+          <div class="notif-time">Apr 21, 2026</div>
+        </div>
+      </div>
+
+      <div class="notif-item" data-type="exam">
+        <div class="notif-icon-wrap exam-icon">📅</div>
+        <div class="notif-details">
+          <div class="notif-title">Mid-Semester Schedule Released</div>
+          <div class="notif-body">The complete mid-semester examination schedule for April–May 2026 has been released. Check the Schedule section for details.</div>
+          <div class="notif-time">Apr 18, 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
